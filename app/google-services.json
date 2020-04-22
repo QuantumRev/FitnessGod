@@ -1,0 +1,56 @@
+{
+  "project_info": {
+    "project_number": "347704650652",
+    "firebase_url": "https://fitnessgod-4c737.firebaseio.com",
+    "project_id": "fitnessgod-4c737",
+    "storage_bucket": "fitnessgod-4c737.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:347704650652:android:4c1ff7c67329cb91d3f659",
+        "android_client_info": {
+          "package_name": "com.example.fitnessgod"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "347704650652-jk5roh74j0nm5v0vgpr5f5uvparvqt8e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fitnessgod",
+            "certificate_hash": "749e26cd0e8dfdb6b090fbb35f7fde2e873b808e"
+          }
+        },
+        {
+          "client_id": "347704650652-ecji2fbsqdkor7eg2jm7nokf9fgffnnp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fitnessgod",
+            "certificate_hash": "388836adfc312a34a537e68da568615ab1398803"
+          }
+        },
+        {
+          "client_id": "347704650652-3nmuhmr0b2dih5tadgpioth9t1nhfp5a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWd1bloBQnPzWE0vp3cEIaa37QePReqEw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "347704650652-3nmuhmr0b2dih5tadgpioth9t1nhfp5a.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
