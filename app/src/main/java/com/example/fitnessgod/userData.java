@@ -2,7 +2,12 @@ package com.example.fitnessgod;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.FragmentManager;
+import android.app.FragmentTransaction;
 import android.os.Bundle;
+
+import com.example.fitnessgod.fragments.basicInfoFragment;
+
 
 public class userData extends AppCompatActivity {
 
@@ -10,5 +15,11 @@ public class userData extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_data);
+        basicInfoFragment frag=new basicInfoFragment();
+        FragmentManager fm = getFragmentManager();
+        FragmentTransaction transaction=fm.beginTransaction();
+        transaction.add(R.id.frameUserInfo,frag,"miFragmentoTag");
+        transaction.commit();
+
     }
 }

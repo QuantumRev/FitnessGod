@@ -37,6 +37,7 @@
     </RelativeLayout>
 
     <FrameLayout
+        android:id="@+id/frameUserInfo"
         android:layout_width="match_parent"
         android:layout_height="591dp"
         app:layout_constraintBottom_toBottomOf="parent"
