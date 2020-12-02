@@ -33,9 +33,10 @@ public class basicInfoFragment extends android.app.Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_basic_info,container, false);
         Button button = view.findViewById(R.id.btnSiguiente);
+
+        //OnClickListener used to obtain user birth date
         TextView fecNac = view.findViewById(R.id.tvFechaNacimiento);
         tvFechaInput = view.findViewById(R.id.tvFechaNacimientoInput);
-        //OnClickListener used to obtain user birth date
         tvFechaInput.setOnClickListener(new View.OnClickListener()
         {
             @Override
@@ -51,7 +52,6 @@ public class basicInfoFragment extends android.app.Fragment {
 
             }
         });
-
         fecNac.setOnClickListener(new View.OnClickListener()
         {
             @Override
@@ -68,27 +68,28 @@ public class basicInfoFragment extends android.app.Fragment {
             }
         });
         //OnClickListener used to obtain user height
-        TextView tvAltura = view.findViewById(R.id.tvAltura);
+        TextView altura = view.findViewById(R.id.tvAltura);
         tvAlturaInput = view.findViewById(R.id.tvAlturaInput);
-        tvAltura.setOnClickListener(new View.OnClickListener() {
+        tvAlturaInput.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 final Dialog d = new Dialog(getActivity());
                 d.setTitle("NumberPicker");
-                d.setContentView(R.layout.dialog);
+                d.setContentView(R.layout.height_picker);
                 d.setTitle("Altura");
                 Button b1 = (Button) d.findViewById(R.id.button1);
                 Button b2 = (Button) d.findViewById(R.id.button2);
                 final NumberPicker np = (NumberPicker) d.findViewById(R.id.numberPicker1);
                 np.setMaxValue(200); // max value 220
-                np.setMinValue(100);   // min value 100
+                np.setMinValue(130);   // min value 100
+                np.setValue(150);
                 np.setWrapSelectorWheel(false);
                 //np.setOnValueChangedListener(this);
                 b1.setOnClickListener(new View.OnClickListener()
                 {
                     @Override
                     public void onClick(View v) {
-                        tvAlturaInput.setText(String.valueOf(np.getValue())); //set the value to textview
+                        tvAlturaInput.setText(String.valueOf(np.getValue()+" cm")); //set the value to textview
                         d.dismiss();
                     }
                 });
@@ -97,33 +98,32 @@ public class basicInfoFragment extends android.app.Fragment {
                     @Override
                     public void onClick(View v) {
                         System.out.println("Salida number picker");
-                        d.dismiss(); // dismiss the dialog
+                        d.dismiss(); // dismiss the height_picker
                     }
                 });
                 d.show();
             }
         });
-
-        TextView tvPeso = view.findViewById(R.id.tvPeso);
-        tvPesoInput = view.findViewById(R.id.tvPesoInput);
-        tvPeso.setOnClickListener(new View.OnClickListener() {
+        altura.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 final Dialog d = new Dialog(getActivity());
                 d.setTitle("NumberPicker");
-                d.setContentView(R.layout.dialog);
+                d.setContentView(R.layout.height_picker);
+                d.setTitle("Altura");
                 Button b1 = (Button) d.findViewById(R.id.button1);
                 Button b2 = (Button) d.findViewById(R.id.button2);
                 final NumberPicker np = (NumberPicker) d.findViewById(R.id.numberPicker1);
-                np.setMaxValue(100); // max value 100
-                np.setMinValue(0);   // min value 0
+                np.setMaxValue(200); // max value 220
+                np.setMinValue(130);   // min value 100
+                np.setValue(150);
                 np.setWrapSelectorWheel(false);
                 //np.setOnValueChangedListener(this);
                 b1.setOnClickListener(new View.OnClickListener()
                 {
                     @Override
                     public void onClick(View v) {
-                        tvAlturaInput.setText(String.valueOf(np.getValue())); //set the value to textview
+                        tvAlturaInput.setText(String.valueOf(np.getValue()+" cm")); //set the value to textview
                         d.dismiss();
                     }
                 });
@@ -131,7 +131,76 @@ public class basicInfoFragment extends android.app.Fragment {
                 {
                     @Override
                     public void onClick(View v) {
-                        d.dismiss(); // dismiss the dialog
+                        System.out.println("Salida number picker");
+                        d.dismiss(); // dismiss the height_picker
+                    }
+                });
+                d.show();
+            }
+        });
+        //OnClickListener used to obtain user wegith
+        TextView peso = view.findViewById(R.id.tvPeso);
+        tvPesoInput = view.findViewById(R.id.tvPesoInput);
+        tvPesoInput.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                final Dialog d = new Dialog(getActivity());
+                d.setTitle("NumberPicker");
+                d.setContentView(R.layout.weight_picker);
+                Button b1 = (Button) d.findViewById(R.id.button1);
+                Button b2 = (Button) d.findViewById(R.id.button2);
+                final NumberPicker np = (NumberPicker) d.findViewById(R.id.numberPicker1);
+                np.setMaxValue(200); // max value 200
+                np.setMinValue(30);   // min value 30
+                np.setValue(70);
+                np.setWrapSelectorWheel(false);
+                //np.setOnValueChangedListener(this);
+                b1.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v) {
+                        tvPesoInput.setText(String.valueOf(np.getValue())+" Kg"); //set the value to textview
+                        d.dismiss();
+                    }
+                });
+                b2.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v) {
+                        d.dismiss(); // dismiss the weight_picker
+                    }
+                });
+                d.show();
+            }
+        });
+
+        peso.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                final Dialog d = new Dialog(getActivity());
+                d.setTitle("NumberPicker");
+                d.setContentView(R.layout.weight_picker);
+                Button b1 = (Button) d.findViewById(R.id.button1);
+                Button b2 = (Button) d.findViewById(R.id.button2);
+                final NumberPicker np = (NumberPicker) d.findViewById(R.id.numberPicker1);
+                np.setMaxValue(200); // max value 200
+                np.setMinValue(30);   // min value 30
+                np.setValue(70);
+                np.setWrapSelectorWheel(false);
+                //np.setOnValueChangedListener(this);
+                b1.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v) {
+                        tvPesoInput.setText(String.valueOf(np.getValue())+" Kg"); //set the value to textview
+                        d.dismiss();
+                    }
+                });
+                b2.setOnClickListener(new View.OnClickListener()
+                {
+                    @Override
+                    public void onClick(View v) {
+                        d.dismiss(); // dismiss the weight_picker
                     }
                 });
                 d.show();
