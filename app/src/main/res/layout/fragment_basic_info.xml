@@ -7,7 +7,7 @@
 
 
     <TextView
-        android:id="@+id/tvFecha"
+        android:id="@+id/tvAlturaInput"
         android:layout_width="231dp"
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
@@ -15,16 +15,54 @@
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentRight="true"
-        android:layout_marginStart="156dp"
-        android:layout_marginLeft="156dp"
-        android:layout_marginTop="194dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginRight="24dp"
+        android:layout_marginStart="155dp"
+        android:layout_marginLeft="155dp"
+        android:layout_marginTop="261dp"
+        android:layout_marginEnd="26dp"
+        android:layout_marginRight="26dp"
+        android:background="@drawable/round_text_view_right"
         android:gravity="right"
         android:padding="10dp"
         android:text=""
-        android:textSize="15dp"
-        android:background="@drawable/round_text_view_right"/>
+        android:textSize="15dp" />
+
+    <TextView
+        android:id="@+id/tvAltura"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginStart="26dp"
+        android:layout_marginLeft="26dp"
+        android:layout_marginTop="261dp"
+        android:layout_marginEnd="204dp"
+        android:layout_marginRight="204dp"
+        android:background="@drawable/round_text_view_left"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="Altura:"
+        android:textColor="@android:color/white"
+        android:textSize="15dp" />
+
+    <TextView
+        android:id="@+id/tvFechaNacimientoInput"
+        android:layout_width="231dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="194dp"
+        android:layout_marginEnd="26dp"
+        android:layout_marginRight="26dp"
+        android:background="@drawable/round_text_view_right"
+        android:gravity="right"
+        android:padding="10dp"
+        android:text=""
+        android:textSize="15dp" />
+
     <TextView
         android:id="@+id/tvFechaNacimiento"
         android:layout_width="wrap_content"
@@ -46,6 +84,47 @@
         android:textColor="@android:color/white"
         android:gravity="center"
         />
+
+    <TextView
+        android:id="@+id/tvPesoInput"
+        android:layout_width="231dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginStart="155dp"
+        android:layout_marginLeft="155dp"
+        android:layout_marginTop="330dp"
+        android:layout_marginEnd="26dp"
+        android:layout_marginRight="26dp"
+        android:background="@drawable/round_text_view_right"
+        android:gravity="right"
+        android:padding="10dp"
+        android:text=""
+        android:textSize="15dp" />
+
+    <TextView
+        android:id="@+id/tvPeso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginStart="26dp"
+        android:layout_marginLeft="26dp"
+        android:layout_marginTop="330dp"
+        android:layout_marginEnd="204dp"
+        android:layout_marginRight="204dp"
+        android:background="@drawable/round_text_view_left"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="Peso:"
+        android:textColor="@android:color/white"
+        android:textSize="15dp" />
 
 
 
@@ -103,7 +182,8 @@
         android:layout_marginEnd="73dp"
         android:layout_marginRight="73dp"
         android:layout_marginBottom="88dp"
-        android:text="Siguiente" />
+        android:text="Siguiente"
+        android:background="@drawable/round_text_view_right"/>
 
 
 
