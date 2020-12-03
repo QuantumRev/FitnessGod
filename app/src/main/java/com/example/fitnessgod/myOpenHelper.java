@@ -1,10 +1,13 @@
 package com.example.fitnessgod;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import androidx.annotation.Nullable;
+
+import java.util.Date;
 
 public class myOpenHelper extends SQLiteOpenHelper {
     private static final String USERS_TABLE_CREATE = "CREATE TABLE users(_id INTEGER PRIMARY KEY AUTOINCREMENT, gender TEXT, birthDate DATE, height INTEGER, initWeight INTEGER, " +
@@ -26,5 +29,16 @@ public class myOpenHelper extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
 
+    }
+
+    //Inserts a new user into the database
+    public void insertar(String gender, Date birthDate, Integer height, Integer initWeight, Integer finalWeight, Date registerDate){
+        ContentValues cv = new ContentValues();
+        cv.put("genero", gender);
+        cv.put("nacimiento", String.valueOf(birthDate));
+        cv.put("altura", height);
+        cv.put("pesoInicial", initWeight);
+        cv.put("pesoFinal", finalWeight);
+        cv.put("fechaRegistro", String.valueOf(registerDate));
     }
 }
