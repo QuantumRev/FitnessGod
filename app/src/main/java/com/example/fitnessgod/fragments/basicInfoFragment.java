@@ -1,7 +1,10 @@
 package com.example.fitnessgod.fragments;
 
+import android.app.Activity;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -16,23 +19,31 @@ import android.widget.NumberPicker;
 import android.widget.TextView;
 
 import com.example.fitnessgod.R;
+import com.example.fitnessgod.userInfoResult;
 
 import java.util.Calendar;
-//Fragment lodged in the userData Activity, recives the user's basic info
+//Fragment lodged in the userData Activity, receives the user's basic info
 public class basicInfoFragment extends android.app.Fragment {
     private TextView tvFechaInput;
     private TextView tvAlturaInput;
     private TextView tvPesoInput;
+    private Context context;
     private DatePickerDialog.OnDateSetListener mDateSetListener;
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
     }
+    //Used to get the Context of userData Activity from within the fragment, it has to be done onAttach otherwise it might return nullPointerException
+    @Override
+    public void onAttach(Activity activity) {
+        super.onAttach(activity);
+        context=getActivity();
+    }
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_basic_info,container, false);
-        Button button = view.findViewById(R.id.btnSiguiente);
+        Button buttonNext = view.findViewById(R.id.btnSiguiente);
 
         //OnClickListener used to obtain user birth date
         TextView fecNac = view.findViewById(R.id.tvFechaNacimiento);
@@ -138,7 +149,7 @@ public class basicInfoFragment extends android.app.Fragment {
                 d.show();
             }
         });
-        //OnClickListener used to obtain user wegith
+        //OnClickListener used to obtain user weigth
         TextView peso = view.findViewById(R.id.tvPeso);
         tvPesoInput = view.findViewById(R.id.tvPesoInput);
         tvPesoInput.setOnClickListener(new View.OnClickListener() {
@@ -214,6 +225,17 @@ public class basicInfoFragment extends android.app.Fragment {
                 tvFechaInput.setText(dayOfMonth+"/"+month+"/"+year+"  ");
             }
         };
+
+        //OnClickListener used on the "Next" button, saves the user date on a bundle then starts the next activity
+        buttonNext.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(context, userInfoResult.class);
+                Bundle miBundle=new Bundle();
+                i.putExtras(miBundle);
+                startActivity(i);
+            }
+        });
 
 
         return view;
