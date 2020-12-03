@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.NumberPicker;
+import android.widget.RadioButton;
 import android.widget.TextView;
 
 import com.example.fitnessgod.R;
@@ -27,7 +28,12 @@ public class basicInfoFragment extends android.app.Fragment {
     private TextView tvFechaInput;
     private TextView tvAlturaInput;
     private TextView tvPesoInput;
+    private RadioButton rbMale;
+    private RadioButton rbFemale;
+    private Button buttonNext;
     private Context context;
+    private int userHeight;
+    private int userWeight;
     private DatePickerDialog.OnDateSetListener mDateSetListener;
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -43,7 +49,9 @@ public class basicInfoFragment extends android.app.Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_basic_info,container, false);
-        Button buttonNext = view.findViewById(R.id.btnSiguiente);
+        buttonNext= view.findViewById(R.id.btnSiguiente);
+        rbMale = view.findViewById(R.id.rbMale);
+        rbFemale = view.findViewById(R.id.rbFemale);
 
         //OnClickListener used to obtain user birth date
         TextView fecNac = view.findViewById(R.id.tvFechaNacimiento);
@@ -58,6 +66,8 @@ public class basicInfoFragment extends android.app.Fragment {
                 int month = cal.get(Calendar.MONTH);
                 int day = cal.get(Calendar.DAY_OF_MONTH);
                 DatePickerDialog dialog = new DatePickerDialog(getActivity(),android.R.style.Theme_Holo_Dialog_NoActionBar_MinWidth,mDateSetListener,year,month,day);
+                dialog.setButton(DatePickerDialog.BUTTON_POSITIVE, "Aceptar",dialog);
+                dialog.setButton(DatePickerDialog.BUTTON_NEGATIVE, "Cancelar",dialog);
                 dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
                 dialog.show();
 
@@ -73,6 +83,8 @@ public class basicInfoFragment extends android.app.Fragment {
                 int month = cal.get(Calendar.MONTH);
                 int day = cal.get(Calendar.DAY_OF_MONTH);
                 DatePickerDialog dialog = new DatePickerDialog(getActivity(),android.R.style.Theme_Holo_Dialog_NoActionBar_MinWidth,mDateSetListener,year,month,day);
+                dialog.setButton(DatePickerDialog.BUTTON_POSITIVE, "Aceptar",dialog);
+                dialog.setButton(DatePickerDialog.BUTTON_NEGATIVE, "Cancelar",dialog);
                 dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
                 dialog.show();
 
@@ -84,7 +96,7 @@ public class basicInfoFragment extends android.app.Fragment {
         tvAlturaInput.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                final Dialog d = new Dialog(getActivity());
+                final Dialog d = new Dialog(getActivity(),android.R.style.Theme_Holo_Dialog_NoActionBar_MinWidth);
                 d.setTitle("NumberPicker");
                 d.setContentView(R.layout.height_picker);
                 d.setTitle("Altura");
@@ -100,6 +112,7 @@ public class basicInfoFragment extends android.app.Fragment {
                 {
                     @Override
                     public void onClick(View v) {
+                        userHeight=np.getValue();
                         tvAlturaInput.setText(String.valueOf(np.getValue()+" cm")); //set the value to textview
                         d.dismiss();
                     }
@@ -118,7 +131,7 @@ public class basicInfoFragment extends android.app.Fragment {
         altura.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                final Dialog d = new Dialog(getActivity());
+                final Dialog d = new Dialog(getActivity(),android.R.style.Theme_Holo_Dialog_NoActionBar_MinWidth);
                 d.setTitle("NumberPicker");
                 d.setContentView(R.layout.height_picker);
                 d.setTitle("Altura");
@@ -134,6 +147,7 @@ public class basicInfoFragment extends android.app.Fragment {
                 {
                     @Override
                     public void onClick(View v) {
+                        userHeight=np.getValue();
                         tvAlturaInput.setText(String.valueOf(np.getValue()+" cm")); //set the value to textview
                         d.dismiss();
                     }
@@ -155,7 +169,7 @@ public class basicInfoFragment extends android.app.Fragment {
         tvPesoInput.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                final Dialog d = new Dialog(getActivity());
+                final Dialog d = new Dialog(getActivity(),android.R.style.Theme_Holo_Dialog_NoActionBar_MinWidth);
                 d.setTitle("NumberPicker");
                 d.setContentView(R.layout.weight_picker);
                 Button b1 = (Button) d.findViewById(R.id.button1);
@@ -170,6 +184,7 @@ public class basicInfoFragment extends android.app.Fragment {
                 {
                     @Override
                     public void onClick(View v) {
+                        userWeight=np.getValue();
                         tvPesoInput.setText(String.valueOf(np.getValue())+" Kg"); //set the value to textview
                         d.dismiss();
                     }
@@ -188,7 +203,7 @@ public class basicInfoFragment extends android.app.Fragment {
         peso.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                final Dialog d = new Dialog(getActivity());
+                final Dialog d = new Dialog(getActivity(),android.R.style.Theme_Holo_Dialog_NoActionBar_MinWidth);
                 d.setTitle("NumberPicker");
                 d.setContentView(R.layout.weight_picker);
                 Button b1 = (Button) d.findViewById(R.id.button1);
@@ -203,6 +218,7 @@ public class basicInfoFragment extends android.app.Fragment {
                 {
                     @Override
                     public void onClick(View v) {
+                        userWeight=np.getValue();
                         tvPesoInput.setText(String.valueOf(np.getValue())+" Kg"); //set the value to textview
                         d.dismiss();
                     }
@@ -231,8 +247,16 @@ public class basicInfoFragment extends android.app.Fragment {
             @Override
             public void onClick(View v) {
                 Intent i = new Intent(context, userInfoResult.class);
-                Bundle miBundle=new Bundle();
-                i.putExtras(miBundle);
+                Bundle bundle=new Bundle();
+                if(rbMale.isChecked()){
+                    bundle.putBoolean("hombreMujer",true);
+                }else{
+                    bundle.putBoolean("hombreMujer",false);
+                }
+                bundle.putString("fechaNacimiento",tvFechaInput.getText().toString());
+                bundle.putInt("altura",userHeight);
+                bundle.putInt("peso",userWeight);
+                i.putExtras(bundle);
                 startActivity(i);
             }
         });
