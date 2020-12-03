@@ -10,6 +10,8 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 
 
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -90,6 +92,35 @@ public class basicInfoFragment extends android.app.Fragment {
 
             }
         });
+        mDateSetListener = new DatePickerDialog.OnDateSetListener() {
+            @Override
+            public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                month+=1;
+
+                tvFechaInput.setText(dayOfMonth+"/"+month+"/"+year+"  ");
+            }
+        };
+        //Checks if all the fields are filled, if the are, enable the "Next" button
+        tvFechaInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+                if((tvFechaInput.getText().length()!=0)&&(tvAlturaInput.getText().length()!=0)&&(tvPesoInput.getText().length()!=0)){
+                    buttonNext.setEnabled(true);
+                } else {
+                    buttonNext.setEnabled(false);
+                }
+            }
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count,
+                                          int after) {
+                // TODO Auto-generated method stub
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                // TODO Auto-generated method stub
+            }
+        });
         //OnClickListener used to obtain user height
         TextView altura = view.findViewById(R.id.tvAltura);
         tvAlturaInput = view.findViewById(R.id.tvAlturaInput);
@@ -163,6 +194,28 @@ public class basicInfoFragment extends android.app.Fragment {
                 d.show();
             }
         });
+        //Checks if all the fields are filled, if the are, enable the "Next" button
+        tvAlturaInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+                if((tvFechaInput.getText().length()!=0)&&(tvAlturaInput.getText().length()!=0)&&(tvPesoInput.getText().length()!=0)){
+                    buttonNext.setEnabled(true);
+                } else {
+                    buttonNext.setEnabled(false);
+                }
+            }
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count,
+                                          int after) {
+                // TODO Auto-generated method stub
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                // TODO Auto-generated method stub
+            }
+        });
+
         //OnClickListener used to obtain user weigth
         TextView peso = view.findViewById(R.id.tvPeso);
         tvPesoInput = view.findViewById(R.id.tvPesoInput);
@@ -233,14 +286,29 @@ public class basicInfoFragment extends android.app.Fragment {
                 d.show();
             }
         });
-        mDateSetListener = new DatePickerDialog.OnDateSetListener() {
+        //Checks if all the fields are filled, if the are, enable the "Next" button
+        tvPesoInput.addTextChangedListener(new TextWatcher() {
             @Override
-            public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
-                month+=1;
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
 
-                tvFechaInput.setText(dayOfMonth+"/"+month+"/"+year+"  ");
+                if((tvFechaInput.getText().length()!=0)&&(tvAlturaInput.getText().length()!=0)&&(tvPesoInput.getText().length()!=0)){
+                    buttonNext.setEnabled(true);
+                } else {
+                    buttonNext.setEnabled(false);
+                }
             }
-        };
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count,
+                                          int after) {
+                // TODO Auto-generated method stub
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+                // TODO Auto-generated method stub
+            }
+        });
+
+
 
         //OnClickListener used on the "Next" button, saves the user date on a bundle then starts the next activity
         buttonNext.setOnClickListener(new View.OnClickListener() {
@@ -260,6 +328,7 @@ public class basicInfoFragment extends android.app.Fragment {
                 startActivity(i);
             }
         });
+
 
 
         return view;
