@@ -16,9 +16,9 @@ public class userInfoResult extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_info_result);
-        tvSexo = findViewById(R.id.tvSexo);
-        tvPesoResult = findViewById(R.id.tvPesoResult);
-        tvFechaResult = findViewById(R.id.tvFechaResult);
+        //tvSexo = findViewById(R.id.tvSexo);
+        //tvPesoResult = findViewById(R.id.tvPesoResult);
+        //tvFechaResult = findViewById(R.id.tvFechaResult);
 
         Bundle b=getIntent().getExtras();
         boolean sexo = b.getBoolean("hombreMujer");

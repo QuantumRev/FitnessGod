@@ -3,13 +3,13 @@ package com.example.fitnessgod;
 import java.util.Date;
 
 public class user {
-    int id;
-    String gender;
-    Date birthDate;
-    int height;
-    int initWeight;
-    int finalWeight;
-    Date registerDate;
+    private int id;
+    private String gender;
+    private Date birthDate;
+    private int height;
+    private int initWeight;
+    private int finalWeight;
+    private Date registerDate;
 
     public user(int _id, String _gender, Date _birthDate, int _height, int _initWeight, int _finalWeight, Date _registerDate){
         id = _id;

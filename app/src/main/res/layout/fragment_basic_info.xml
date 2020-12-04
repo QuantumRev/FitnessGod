@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="600dp"
+    android:theme="@android:style/Theme.Holo"
     tools:context=".fragments.basicInfoFragment">
 
 
