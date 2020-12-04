@@ -16,8 +16,8 @@ public class userData extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_data);
-        //basicInfoFragment frag=new basicInfoFragment();
-        userOverviewFragment frag = new userOverviewFragment();
+        basicInfoFragment frag=new basicInfoFragment();
+        //userOverviewFragment frag = new userOverviewFragment();
         FragmentManager fm = getFragmentManager();
         FragmentTransaction transaction=fm.beginTransaction();
         transaction.add(R.id.frameUserInfo,frag,"miFragmentoTag");

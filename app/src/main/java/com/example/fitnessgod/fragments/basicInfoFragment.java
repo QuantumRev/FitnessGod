@@ -97,7 +97,7 @@ public class basicInfoFragment extends android.app.Fragment {
             public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
                 month+=1;
 
-                tvFechaInput.setText(dayOfMonth+"/"+month+"/"+year+"  ");
+                tvFechaInput.setText(dayOfMonth+"/"+month+"/"+year);
             }
         };
         //Checks if all the fields are filled, if the are, enable the "Next" button
@@ -325,7 +325,15 @@ public class basicInfoFragment extends android.app.Fragment {
                 bundle.putInt("altura",userHeight);
                 bundle.putInt("peso",userWeight);
                 i.putExtras(bundle);
-                startActivity(i);
+
+                userOverviewFragment frag2=new userOverviewFragment();
+                frag2.setArguments(bundle);
+                android.app.FragmentManager fm = getFragmentManager();
+                android.app.FragmentTransaction transaction=fm.beginTransaction();
+                transaction.replace(R.id.frameUserInfo,frag2,"miFragmentoTag");
+                transaction.commit();
+
+                //startActivity(i);
             }
         });
 

@@ -25,7 +25,7 @@ public class CircleProgressBar extends View {
         //Reading values from the XML layout
         try {
             strokeWidth = typedArray.getDimension(R.styleable.CircleProgressBar_progressBarThickness, strokeWidth);
-            progress = typedArray.getInt(R.styleable.CircleProgressBar_progress, progress);
+            progress = typedArray.getFloat(R.styleable.CircleProgressBar_progress,progress);
             color = typedArray.getInt(R.styleable.CircleProgressBar_progressbarColor, color);
             min = typedArray.getInt(R.styleable.CircleProgressBar_min, min);
             max = typedArray.getInt(R.styleable.CircleProgressBar_max, max);
@@ -74,10 +74,10 @@ public class CircleProgressBar extends View {
         paint.setTextAlign(Paint.Align.CENTER);
         int xPos = (canvas.getWidth() / 2);
         int yPos = (int) ((canvas.getHeight() / 2) - ((paint.descent() + paint.ascent()) / 2)) ;
-        canvas.drawText(String.valueOf(progress)+"%", xPos, yPos, paint);
+        canvas.drawText(String.valueOf((int) progress)+"%", xPos, yPos, paint);
 
     }
-    public void setProgress(int progress) {
+    public void setProgress(float progress) {
         this.progress = progress;
         invalidate();// Notify the view to redraw it self (the onDraw method is called)
     }
@@ -85,7 +85,7 @@ public class CircleProgressBar extends View {
      * ProgressBar's line thickness
      */
     private float strokeWidth = 20;
-    private int progress = 0;
+    private float progress = 0;
     private int min = 0;
     private int max = 100;
     /**
