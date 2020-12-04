@@ -96,8 +96,11 @@ public class basicInfoFragment extends android.app.Fragment {
             @Override
             public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
                 month+=1;
-
-                tvFechaInput.setText(dayOfMonth+"/"+month+"/"+year);
+                String fd = String.valueOf(dayOfMonth);
+                String fm = String.valueOf(month)
+                if(dayOfMonth<10) {fd = "0"+dayOfMonth;}
+                if(month<10) {fm = "0"+month;}
+                tvFechaInput.setText(fd + "/" + fm + "/" + year);
             }
         };
         //Checks if all the fields are filled, if the are, enable the "Next" button

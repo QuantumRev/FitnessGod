@@ -45,7 +45,5 @@ public class user {
         return finalWeight;
     }
 
-    public Date getRegisterDate(){
-        return registerDate;
-    }
+    public Date getRegisterDate(){return registerDate; }
 }
