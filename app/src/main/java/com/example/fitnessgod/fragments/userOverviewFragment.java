@@ -2,16 +2,21 @@ package com.example.fitnessgod.fragments;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
 import com.example.fitnessgod.CircleProgressBar;
 import com.example.fitnessgod.R;
+import com.example.fitnessgod.menu;
+import com.example.fitnessgod.myOpenHelper;
+import com.example.fitnessgod.userData;
 
 import java.time.LocalDate;
 import java.time.Period;
@@ -25,6 +30,8 @@ public class userOverviewFragment extends android.app.Fragment {
     private TextView tvPesoOutput;
     private TextView tvEdadOutput;
     private CircleProgressBar progress;
+    private Button accept;
+    private myOpenHelper db;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -45,6 +52,8 @@ public class userOverviewFragment extends android.app.Fragment {
         tvPesoOutput= view.findViewById(R.id.tvPesoOutput);
         tvEdadOutput= view.findViewById(R.id.tvEdadOutput);
         progress = view.findViewById(R.id.custom_progressBar);
+        accept = view.findViewById(R.id.btnAceptar2);
+        db = new myOpenHelper(context);
 
         Bundle b=this.getArguments();
         boolean sexo = b.getBoolean("hombreMujer");
@@ -53,16 +62,26 @@ public class userOverviewFragment extends android.app.Fragment {
         }else{
             tvSexoOutput.setText("Mujer");
         }
-        int altura = b.getInt("altura");
-        int peso = b.getInt("peso");
+        final int altura = b.getInt("altura");
+        final int peso = b.getInt("peso");
         tvPesoOutput.setText(peso+" Kg");
         tvAlturaOutput.setText(altura+" cm");
 
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("d/MM/yyyy");
-        LocalDate birthDate = LocalDate.parse(b.getString("fechaNacimiento"),dtf);
-        LocalDate currentDate = LocalDate.now();
-        tvEdadOutput.setText(String.valueOf(calculateAge(birthDate,currentDate)));
+        final LocalDate birthDate = LocalDate.parse(b.getString("fechaNacimiento"),dtf);
+        final LocalDate currentDate = LocalDate.now();
+        tvEdadOutput.setText(String.valueOf(calculateAge(birthDate,currentDate))+" años");
         progress.setProgress(peso/((altura/100)^2));
+
+        accept.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                db.insertar(tvSexoOutput.getText().toString(),birthDate.toString(),altura,peso,peso,currentDate.toString());
+                Intent intent = new Intent (v.getContext(), menu.class);
+                startActivityForResult(intent, 0);
+            }
+        });
+
         return view;
 
     }

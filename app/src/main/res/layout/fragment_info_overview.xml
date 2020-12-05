@@ -156,7 +156,7 @@
         android:layout_alignParentBottom="true"
         android:layout_marginTop="460dp"
         android:background="@drawable/round_text_view_right"
-        android:enabled="false"
+        android:enabled="true"
         android:text="Aceptar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.496"
