@@ -31,7 +31,7 @@ public class myOpenHelper extends SQLiteOpenHelper {
 
     }
 
-    //Inserts a new user into the database
+    /*Inserts a new user into the database
     public void insertar(String gender, String birthDate, Integer height, Integer initWeight, Integer finalWeight, String registerDate){
         ContentValues cv = new ContentValues();
         cv.put("genero", gender);
@@ -40,5 +40,5 @@ public class myOpenHelper extends SQLiteOpenHelper {
         cv.put("pesoInicial", initWeight);
         cv.put("pesoFinal", finalWeight);
         cv.put("fechaRegistro", String.valueOf(registerDate));
-    }
+    }*/
 }

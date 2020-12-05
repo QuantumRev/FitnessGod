@@ -1,14 +1,18 @@
 package com.example.fitnessgod.fragments;
 
 import android.app.Activity;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
@@ -76,15 +80,23 @@ public class userOverviewFragment extends android.app.Fragment {
         accept.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                db.insertar(tvSexoOutput.getText().toString(),birthDate.toString(),altura,peso,peso,currentDate.toString());
+                SQLiteDatabase bh = db.getWritableDatabase();
+                ContentValues con = new ContentValues();
+                con.put("gender", tvSexoOutput.getText().toString());
+                con.put("birthDate", birthDate.toString());
+                con.put("height", altura);
+                con.put("initWeight", peso);
+                con.put("finalWeight", peso);
+                con.put("registerDate", currentDate.toString());
+                long insertado = bh.insert("users", null, con);
+
                 Intent intent = new Intent (v.getContext(), menu.class);
                 startActivityForResult(intent, 0);
             }
         });
-
         return view;
-
     }
+
     public long calculateAge(LocalDate birthDate, LocalDate currentDate) {
         if ((birthDate != null) && (currentDate != null)) {
             return ChronoUnit.YEARS.between(birthDate, currentDate);
@@ -92,6 +104,4 @@ public class userOverviewFragment extends android.app.Fragment {
             return 0;
         }
     }
-
-
 }
