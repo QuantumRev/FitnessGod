@@ -35,6 +35,11 @@ public class home extends AppCompatActivity {
     private int RX_SIGN_IN = 1;
 
     @Override
+    /**
+     * 1ra Linea Parametros que recibe o variables que usa
+     * 2da Funcionamiento de la clase/funcion
+     * 3ra Que hacer return, si lo hace
+     */
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);

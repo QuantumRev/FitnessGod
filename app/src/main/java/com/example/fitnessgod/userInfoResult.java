@@ -41,9 +41,11 @@ public class userInfoResult extends AppCompatActivity {
             Toast.makeText(this, "Error al conectar con la base de datos", Toast.LENGTH_SHORT).show();
         }
         String[] datosUsers = new String[userData.size()];
+
         for(int i=0 ; i<datosUsers.length ; i++){
-            datosUsers[i] = userData.get(i).getBirthDate();
+            datosUsers[i] = " Genero: "+userData.get(i).getGender() +"\n Fecha Nacimiento: "+userData.get(i).getBirthDate()+"\n Altura: "+userData.get(i).getHeight()+" cm\n Peso Inicial: "+userData.get(i).getInitWeight()+" Kg\n Peso Final: "+userData.get(i).getFinalWeight()+" Kg\n Fecha de Inicio: "+userData.get(i).getRegisterDate();
         }
+
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, datosUsers);
         listaDatos.setAdapter(adapter);
     }
