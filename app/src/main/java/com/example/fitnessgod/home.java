@@ -92,7 +92,7 @@ public class home extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if(task.isSuccessful()){
-                    Intent intent = new Intent(getApplicationContext(), menu.class);
+                    Intent intent = new Intent(getApplicationContext(), userInfoResult.class);
                     startActivity(intent);
                     FirebaseUser user = mAuth.getCurrentUser();
                     updateUI(user);

@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
-import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -12,18 +11,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
-
-import androidx.annotation.Nullable;
 
 import com.example.fitnessgod.CircleProgressBar;
 import com.example.fitnessgod.R;
-import com.example.fitnessgod.menu;
+import com.example.fitnessgod.userInfoResult;
 import com.example.fitnessgod.myOpenHelper;
-import com.example.fitnessgod.userData;
 
 import java.time.LocalDate;
-import java.time.Period;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
@@ -90,7 +84,7 @@ public class userOverviewFragment extends android.app.Fragment {
                 con.put("registerDate", currentDate.toString());
                 long insertado = bh.insert("users", null, con);
 
-                Intent intent = new Intent (v.getContext(), menu.class);
+                Intent intent = new Intent (v.getContext(), userInfoResult.class);
                 startActivityForResult(intent, 0);
             }
         });

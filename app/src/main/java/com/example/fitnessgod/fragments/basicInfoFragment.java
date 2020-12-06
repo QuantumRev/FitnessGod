@@ -22,7 +22,7 @@ import android.widget.RadioButton;
 import android.widget.TextView;
 
 import com.example.fitnessgod.R;
-import com.example.fitnessgod.userInfoResult;
+import com.example.fitnessgod.menu;
 
 import java.util.Calendar;
 //Fragment lodged in the userData Activity, receives the user's basic info
@@ -317,7 +317,7 @@ public class basicInfoFragment extends android.app.Fragment {
         buttonNext.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(context, userInfoResult.class);
+                Intent i = new Intent(context, menu.class);
                 Bundle bundle=new Bundle();
                 if(rbMale.isChecked()){
                     bundle.putBoolean("hombreMujer",true);
