@@ -2,9 +2,15 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <group android:checkableBehavior="single">
         <item
+            android:id="@+id/profile"
+            android:title="Perfil
+"           android:icon="@drawable/ic_profile">
+        </item>
+        <item
             android:id="@+id/settings"
-            android:title="Settings
+            android:title="Opciones
 "           android:icon="@drawable/ic_settings">
         </item>
+
     </group>
 </menu>
