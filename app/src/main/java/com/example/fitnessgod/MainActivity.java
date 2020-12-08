@@ -22,7 +22,7 @@ public class MainActivity extends AppCompatActivity {
         boton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent (v.getContext(), userData.class);
+                Intent intent = new Intent (v.getContext(), menu.class);
                 startActivityForResult(intent, 0);
             }
         });
