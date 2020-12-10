@@ -22,7 +22,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         thanos = findViewById(R.id.thanosBtn);
         Button boton = (Button) findViewById(R.id.bPlay);
-        
+
         bd = new myOpenHelper(this);
         sql = bd.getWritableDatabase();
 
