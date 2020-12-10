@@ -33,7 +33,7 @@
             android:textSize="20dp" />
 
         <ImageView
-            android:id="@+id/excImageButton"
+            android:id="@+id/excImage"
             android:layout_width="200dp"
             android:layout_height="200dp"
             android:layout_alignParentStart="true"

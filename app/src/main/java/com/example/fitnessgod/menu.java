@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.fitnessgod.listElements.exerciseElement;
+import com.example.fitnessgod.listElements.foodElement;
 import com.google.android.material.navigation.NavigationView;
 
 import java.util.ArrayList;
@@ -50,9 +51,9 @@ public class menu extends AppCompatActivity implements NavigationView.OnNavigati
         nv.setNavigationItemSelectedListener(this);
 
         /***
-         * Horizontal RecyclerView
+         * Horizontal RecyclerView for Exercices
          */
-        ArrayList<exerciseElement> excList = new ArrayList<exerciseElement>();
+        ArrayList<Object> excList = new ArrayList<Object>();
 
         excList.add(new exerciseElement("Prueba","Idk",10,10,R.drawable.ic_profile));
         excList.add(new exerciseElement("Prueba","Idk",10,10,R.drawable.ic_profile));
@@ -61,18 +62,33 @@ public class menu extends AppCompatActivity implements NavigationView.OnNavigati
         excList.add(new exerciseElement("Prueba","Idk",10,10,R.drawable.ic_profile));
         excList.add(new exerciseElement("Prueba","Idk",10,10,R.drawable.ic_profile));
         excList.add(new exerciseElement("Prueba","Idk",10,10,R.drawable.ic_profile));
-        excList.add(new exerciseElement("Prueba","Idk",10,10,R.drawable.ic_profile));
-        excList.add(new exerciseElement("Prueba","Idk",10,10,R.drawable.ic_profile));
 
-        recyclerViewAdapter adapter = new recyclerViewAdapter(excList);
-
+        RecyclerViewAdapter adapter = new RecyclerViewAdapter(excList,true);
         exerciseView=findViewById(R.id.excView);
         exerciseView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
         exerciseView.setAdapter(adapter);
 
+        /***
+         * Horizontal RecyclerView for Foods
+         */
+        ArrayList<Object> foodList = new ArrayList<Object>();
+        ArrayList<String> ingredients = new ArrayList<String>();
+        ingredients.add("Patatas");
+        ingredients.add("Huevo");
+
+        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
+        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
+        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
+        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
+        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
+        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
+        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
+
+
+        RecyclerViewAdapter adapter2 = new RecyclerViewAdapter(foodList,false);
         mealView=findViewById(R.id.excView2);
         mealView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        mealView.setAdapter(adapter);
+        mealView.setAdapter(adapter2);
 
     }
 

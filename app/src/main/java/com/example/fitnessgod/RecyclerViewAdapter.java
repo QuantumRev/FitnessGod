@@ -1,0 +1,118 @@
+package com.example.fitnessgod;
+
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.fitnessgod.listElements.exerciseElement;
+import com.example.fitnessgod.listElements.foodElement;
+
+import java.util.ArrayList;
+
+public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>  {
+
+
+    private static final String TAG = "Adapter";
+    private static int TYPE_EXER = 1;
+    private static int TYPE_FOOD = 2;
+    private ArrayList<Object> elements;
+    private boolean elementType; //True for exercise, False for food
+
+    public RecyclerViewAdapter(ArrayList<Object> elements,boolean type) {
+        this.elements = elements;
+        this.elementType=type;
+    }
+
+    @NonNull
+    @Override
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view;
+        if(viewType==TYPE_EXER){
+            view = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_item_excersise, parent, false);
+            return new ExerViewHold(view);
+        }else{
+            view = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_item_food, parent, false);
+            return new FoodViewHold(view);
+        }
+
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        if (elementType){
+            return TYPE_EXER;
+        }else{
+            return TYPE_FOOD;
+        }
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+
+        if (getItemViewType(position) == TYPE_EXER) {
+            exerciseElement element = (exerciseElement) elements.get(position);
+            ((ExerViewHold) holder).excName.setText(element.getName());
+            ((ExerViewHold) holder).excImg.setImageResource(element.getImage());
+        } else {
+            foodElement element = (foodElement) elements.get(position);
+            ((FoodViewHold) holder).foodName.setText(element.getName());
+            ((FoodViewHold) holder).foodImg.setImageResource(element.getImage());
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return elements.size();
+    }
+
+    public interface ListItemClickListener {
+        void onphoneListClick(int clickedItemIndex);
+    }
+
+    public class ExerViewHold extends RecyclerView.ViewHolder implements View.OnClickListener {
+        TextView excName;
+        ImageView excImg;
+
+        public ExerViewHold(@NonNull View itemView) {
+            super(itemView);
+            itemView.setOnClickListener(this);
+            //hooks
+            excName = itemView.findViewById(R.id.excName);
+            excImg = itemView.findViewById(R.id.excImage);
+        }
+        @Override
+        public void onClick(View v) {
+            int clickedPosition = getAdapterPosition();
+            //mOnClickListener.onphoneListClick(clickedPosition);
+            Log.v(TAG, "Clicked");
+        }
+    }
+
+    public class FoodViewHold extends RecyclerView.ViewHolder implements View.OnClickListener {
+        TextView foodName;
+        ImageView foodImg;
+
+        public FoodViewHold(@NonNull View itemView) {
+            super(itemView);
+            itemView.setOnClickListener(this);
+            //hooks
+            foodName = itemView.findViewById(R.id.foodName);
+            foodImg = itemView.findViewById(R.id.foodImage);
+        }
+        @Override
+        public void onClick(View v) {
+            int clickedPosition = getAdapterPosition();
+            //mOnClickListener.onphoneListClick(clickedPosition);
+            Log.v(TAG, "Clicked");
+        }
+    }
+
+}

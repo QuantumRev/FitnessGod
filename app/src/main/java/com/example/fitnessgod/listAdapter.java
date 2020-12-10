@@ -39,7 +39,7 @@ public class listAdapter extends ArrayAdapter<exerciseElement> {
         convertView = inflater.inflate(resource,parent,false);
         convertView.setHorizontalScrollBarEnabled(true);
 
-        ImageView liImnBtn = (ImageView)convertView.findViewById(R.id.excImageButton);
+        ImageView liImnBtn = (ImageView)convertView.findViewById(R.id.excImage);
         TextView texV = (TextView) convertView.findViewById(R.id.text);
 
         liImnBtn.setImageResource(excImage);
