@@ -50,6 +50,26 @@ public class menu extends AppCompatActivity implements NavigationView.OnNavigati
         toggle.syncState();
         nv.setNavigationItemSelectedListener(this);
 
+        foodMenu1();
+
+
+    }
+
+    @Override
+    public void onBackPressed() {
+        if(dl.isDrawerOpen(GravityCompat.START)){
+            dl.closeDrawer(GravityCompat.START);
+        }else{
+            super.onBackPressed();
+        }
+    }
+
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem menuItem){
+        return true;
+    }
+
+    public void foodMenu1(){
         /***
          * Horizontal RecyclerView for Exercices
          */
@@ -72,38 +92,24 @@ public class menu extends AppCompatActivity implements NavigationView.OnNavigati
          * Horizontal RecyclerView for Foods
          */
         ArrayList<Object> foodList = new ArrayList<Object>();
+
         ArrayList<String> ingredients = new ArrayList<String>();
         ingredients.add("Patatas");
         ingredients.add("Huevo");
 
-        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
-        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
-        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
-        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
-        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
-        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
-        foodList.add(new foodElement("Prueba","Idk",ingredients,10,R.drawable.ic_menu));
+        foodList.add(new foodElement("Prueba",ingredients,10,R.drawable.breakfast1_underweight));
+        foodList.add(new foodElement("Prueba",ingredients,10,R.drawable.breakfast2_underweight));
+        foodList.add(new foodElement("Prueba",ingredients,10,R.drawable.lunch1_underweight));
+        foodList.add(new foodElement("Prueba",ingredients,10,R.drawable.lunch2_underweight));
+        foodList.add(new foodElement("Prueba",ingredients,10,R.drawable.dinner1_underweight));
+        foodList.add(new foodElement("Prueba",ingredients,10,R.drawable.dinner2_underweight));
+
 
 
         RecyclerViewAdapter adapter2 = new RecyclerViewAdapter(foodList,false);
         mealView=findViewById(R.id.excView2);
         mealView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
         mealView.setAdapter(adapter2);
-
-    }
-
-    @Override
-    public void onBackPressed() {
-        if(dl.isDrawerOpen(GravityCompat.START)){
-            dl.closeDrawer(GravityCompat.START);
-        }else{
-            super.onBackPressed();
-        }
-    }
-
-    @Override
-    public boolean onNavigationItemSelected(@NonNull MenuItem menuItem){
-        return true;
     }
 
 }
