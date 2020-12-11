@@ -13,7 +13,6 @@ import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
     private Button thanos;
-    //private Context context = this;
     private myOpenHelper bd;
     private SQLiteDatabase sql;
     @Override
@@ -29,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
         boton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Cursor c = sql.rawQuery("SELECT * FROM users", null);
+                Cursor c = sql.rawQuery("SELECT * FROM users2", null);
 
                 if(c.moveToFirst()){
                     Intent intent = new Intent (v.getContext(), menu.class);
@@ -45,8 +44,7 @@ public class MainActivity extends AppCompatActivity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        sql.execSQL("DELETE FROM users");
-                        //Toast.makeText(context, "Hola puto estoy vivo", Toast.LENGTH_SHORT).show();
+                        sql.execSQL("DELETE FROM users2");
                     }
                 }
         );

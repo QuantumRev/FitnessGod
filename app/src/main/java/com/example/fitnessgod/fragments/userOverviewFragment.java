@@ -70,6 +70,15 @@ public class userOverviewFragment extends android.app.Fragment {
         final LocalDate currentDate = LocalDate.now();
         tvEdadOutput.setText(String.valueOf(calculateAge(birthDate,currentDate))+" años");
         progress.setProgress(peso/((altura/100)^2));
+        final int imc = peso/((altura/100)^2);
+        final int indice;
+        if(imc<20){
+            indice = 1;
+        }else if(imc>25){
+            indice = 3;
+        }else{
+            indice = 2;
+        }
 
         accept.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -82,7 +91,8 @@ public class userOverviewFragment extends android.app.Fragment {
                 con.put("initWeight", peso);
                 con.put("finalWeight", peso);
                 con.put("registerDate", currentDate.toString());
-                long insertado = bh.insert("users", null, con);
+                con.put("indice", indice);
+                long insertado = bh.insert("users2", null, con);
 
                 Intent intent = new Intent (v.getContext(), userInfoResult.class);
                 startActivityForResult(intent, 0);

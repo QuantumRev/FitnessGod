@@ -1,10 +1,10 @@
 package com.example.fitnessgod;
 
 public class usuarios {
-    private int id, height, initWeight, finalWeight;
+    private int id, height, initWeight, finalWeight, indice;
     private String gender, birthDate, registerDate;
 
-    public usuarios(int id, String gender, String birthDate, int height, int initWeight, int finalWeight, String registerDate){
+    public usuarios(int id, String gender, String birthDate, int height, int initWeight, int finalWeight, String registerDate, int indice){
         setId(id);
         setGender(gender);
         setBirthDate(birthDate);
@@ -12,6 +12,7 @@ public class usuarios {
         setInitWeight(initWeight);
         setFinalWeight(finalWeight);
         setRegisterDate(registerDate);
+        setIndice(indice);
     }
 
     public int getId() {
@@ -68,5 +69,13 @@ public class usuarios {
 
     public void setRegisterDate(String registerDate) {
         this.registerDate = registerDate;
+    }
+
+    public int getIndice() {
+        return indice;
+    }
+
+    public void setIndice(int indice) {
+        this.indice = indice;
     }
 }

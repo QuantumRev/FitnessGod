@@ -10,9 +10,9 @@ import androidx.annotation.Nullable;
 import java.util.Date;
 
 public class myOpenHelper extends SQLiteOpenHelper {
-    private static final String USERS_TABLE_CREATE = "CREATE TABLE users(_id INTEGER PRIMARY KEY AUTOINCREMENT, gender TEXT, birthDate TEXT, height INTEGER, initWeight INTEGER, " +
-            "finalWeight INTEGER, registerDate TEXT)";
-    private static final String DB_NAME = "users.sqlite";
+    private static final String USERS_TABLE_CREATE = "CREATE TABLE users2(_id INTEGER PRIMARY KEY AUTOINCREMENT, gender TEXT, birthDate TEXT, height INTEGER, initWeight INTEGER, " +
+            "finalWeight INTEGER, registerDate TEXT, indice INTEGER)";
+    private static final String DB_NAME = "users2.sqlite";
     private static final int DB_VERSION = 1;
     private SQLiteDatabase db;
 
