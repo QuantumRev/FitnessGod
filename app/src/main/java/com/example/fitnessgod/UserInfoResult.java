@@ -11,10 +11,10 @@ import android.widget.Toast;
 
 import java.util.ArrayList;
 
-public class userInfoResult extends AppCompatActivity {
+public class UserInfoResult extends AppCompatActivity {
 
     private ListView listaDatos;
-    private ArrayList<usuarios> userData = new ArrayList<>();
+    private ArrayList<User> userData = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,13 +25,13 @@ public class userInfoResult extends AppCompatActivity {
     }
 
     public void llenarLista(){
-        myOpenHelper db2 = new myOpenHelper(this);
+        MyOpenHelper db2 = new MyOpenHelper(this);
         if(db2 != null){
             SQLiteDatabase bh = db2.getReadableDatabase();
             Cursor c = bh.rawQuery("SELECT * FROM users2", null);
             if(c.moveToFirst()){
                 do{
-                    userData.add(new usuarios(c.getInt(0), c.getString(1), c.getString(2), c.getInt(3), c.getInt(4),
+                    userData.add(new User(c.getInt(0), c.getString(1), c.getString(2), c.getInt(3), c.getInt(4),
                             c.getInt(5), c.getString(6), c.getInt(7)));
                 }while(c.moveToNext());
             }else{

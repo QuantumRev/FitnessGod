@@ -9,14 +9,14 @@ import androidx.annotation.Nullable;
 
 import java.util.Date;
 
-public class myOpenHelper extends SQLiteOpenHelper {
+public class MyOpenHelper extends SQLiteOpenHelper {
     private static final String USERS_TABLE_CREATE = "CREATE TABLE users2(_id INTEGER PRIMARY KEY AUTOINCREMENT, gender TEXT, birthDate TEXT, height INTEGER, initWeight INTEGER, " +
             "finalWeight INTEGER, registerDate TEXT, indice INTEGER)";
     private static final String DB_NAME = "users2.sqlite";
     private static final int DB_VERSION = 1;
     private SQLiteDatabase db;
 
-    public myOpenHelper(Context context) {
+    public MyOpenHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
         db=this.getWritableDatabase();
     }

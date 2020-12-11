@@ -1,10 +1,10 @@
 package com.example.fitnessgod;
 
-public class usuarios {
+public class User {
     private int id, height, initWeight, finalWeight, indice;
     private String gender, birthDate, registerDate;
 
-    public usuarios(int id, String gender, String birthDate, int height, int initWeight, int finalWeight, String registerDate, int indice){
+    public User(int id, String gender, String birthDate, int height, int initWeight, int finalWeight, String registerDate, int indice){
         setId(id);
         setGender(gender);
         setBirthDate(birthDate);

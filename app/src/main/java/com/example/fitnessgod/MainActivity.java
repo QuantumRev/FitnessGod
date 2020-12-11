@@ -2,18 +2,16 @@ package com.example.fitnessgod;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
     private Button thanos;
-    private myOpenHelper bd;
+    private MyOpenHelper bd;
     private SQLiteDatabase sql;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,7 +20,7 @@ public class MainActivity extends AppCompatActivity {
         thanos = findViewById(R.id.thanosBtn);
         Button boton = (Button) findViewById(R.id.bPlay);
 
-        bd = new myOpenHelper(this);
+        bd = new MyOpenHelper(this);
         sql = bd.getWritableDatabase();
 
         boton.setOnClickListener(new View.OnClickListener() {
@@ -31,10 +29,10 @@ public class MainActivity extends AppCompatActivity {
                 Cursor c = sql.rawQuery("SELECT * FROM users2", null);
 
                 if(c.moveToFirst()){
-                    Intent intent = new Intent (v.getContext(), menu.class);
+                    Intent intent = new Intent (v.getContext(), Menu.class);
                     startActivityForResult(intent, 0);
                 }else{
-                    Intent intent = new Intent (v.getContext(), userData.class);
+                    Intent intent = new Intent (v.getContext(), UserData.class);
                     startActivityForResult(intent, 0);
                 }
             }

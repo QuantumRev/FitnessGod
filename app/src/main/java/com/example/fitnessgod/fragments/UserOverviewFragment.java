@@ -14,14 +14,14 @@ import android.widget.TextView;
 
 import com.example.fitnessgod.CircleProgressBar;
 import com.example.fitnessgod.R;
-import com.example.fitnessgod.userInfoResult;
-import com.example.fitnessgod.myOpenHelper;
+import com.example.fitnessgod.UserInfoResult;
+import com.example.fitnessgod.MyOpenHelper;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
-public class userOverviewFragment extends android.app.Fragment {
+public class UserOverviewFragment extends android.app.Fragment {
     private Context context;
     private TextView tvSexoOutput;
     private TextView tvAlturaOutput;
@@ -29,7 +29,8 @@ public class userOverviewFragment extends android.app.Fragment {
     private TextView tvEdadOutput;
     private CircleProgressBar progress;
     private Button accept;
-    private myOpenHelper db;
+    private MyOpenHelper db;
+
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -51,7 +52,7 @@ public class userOverviewFragment extends android.app.Fragment {
         tvEdadOutput= view.findViewById(R.id.tvEdadOutput);
         progress = view.findViewById(R.id.custom_progressBar);
         accept = view.findViewById(R.id.btnAceptar2);
-        db = new myOpenHelper(context);
+        db = new MyOpenHelper(context);
 
         Bundle b=this.getArguments();
         boolean sexo = b.getBoolean("hombreMujer");
@@ -94,7 +95,7 @@ public class userOverviewFragment extends android.app.Fragment {
                 con.put("indice", indice);
                 long insertado = bh.insert("users2", null, con);
 
-                Intent intent = new Intent (v.getContext(), userInfoResult.class);
+                Intent intent = new Intent (v.getContext(), UserInfoResult.class);
                 startActivityForResult(intent, 0);
             }
         });

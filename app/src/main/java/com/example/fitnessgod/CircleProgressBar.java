@@ -82,7 +82,7 @@ public class CircleProgressBar extends View {
         invalidate();// Notify the view to redraw it self (the onDraw method is called)
     }
     /**
-     * ProgressBar's line thickness
+     * ProgressBar line thicccness
      */
     private float strokeWidth = 20;
     private float progress = 0;

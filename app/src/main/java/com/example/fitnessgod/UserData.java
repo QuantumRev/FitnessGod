@@ -6,17 +6,16 @@ import android.app.FragmentManager;
 import android.app.FragmentTransaction;
 import android.os.Bundle;
 
-import com.example.fitnessgod.fragments.basicInfoFragment;
-import com.example.fitnessgod.fragments.userOverviewFragment;
+import com.example.fitnessgod.fragments.BasicInfoFragment;
 
 
-public class userData extends AppCompatActivity {
+public class UserData extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_data);
-        basicInfoFragment frag=new basicInfoFragment();
+        BasicInfoFragment frag=new BasicInfoFragment();
         //userOverviewFragment frag = new userOverviewFragment();
         FragmentManager fm = getFragmentManager();
         FragmentTransaction transaction=fm.beginTransaction();

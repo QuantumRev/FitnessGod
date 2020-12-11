@@ -2,7 +2,7 @@ package com.example.fitnessgod.listElements;
 
 import java.util.ArrayList;
 
-public class foodElement extends Object {
+public class FoodElement extends Object {
     private String name;
     private ArrayList<String> ingredients;
     private int calories;
@@ -15,7 +15,7 @@ public class foodElement extends Object {
      * @param calories
      * @param image
      */
-    public foodElement(String name, ArrayList<String> ingredients, int calories, int image) {
+    public FoodElement(String name, ArrayList<String> ingredients, int calories, int image) {
         this.name = name;
         this.ingredients = ingredients;
         this.calories = calories;

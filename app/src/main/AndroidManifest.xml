@@ -11,9 +11,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar">
-        <activity android:name=".menu"></activity>
-        <activity android:name=".userData" />
-        <activity android:name=".userInfoResult" />
+        <activity android:name=".ShownElement" android:theme="@style/AppTheme.ShownElement"/>
+        <activity android:name=".Menu" />
+        <activity android:name=".UserData" />
+        <activity android:name=".UserInfoResult" />
         <activity android:name=".home" />
         <activity android:name=".MainActivity">
             <intent-filter>

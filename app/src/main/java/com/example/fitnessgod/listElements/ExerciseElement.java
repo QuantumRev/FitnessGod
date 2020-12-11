@@ -1,6 +1,6 @@
 package com.example.fitnessgod.listElements;
 
-public class exerciseElement extends Object{
+public class ExerciseElement extends Object{
     private String name;
     private String description;
     private int duration;
@@ -15,7 +15,7 @@ public class exerciseElement extends Object{
      * @param reps  Number of repetitions of the exercise
      * @param image Image displayed on the exercise_element_layout
      */
-    public exerciseElement(String name, String description, int duration, int reps, int image) {
+    public ExerciseElement(String name, String description, int duration, int reps, int image) {
         this.name = name;
         this.description = description;
         this.duration = duration;
