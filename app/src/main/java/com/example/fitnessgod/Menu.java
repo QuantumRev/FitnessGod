@@ -171,10 +171,10 @@ public class Menu extends AppCompatActivity implements NavigationView.OnNavigati
          */
         ArrayList<Object> excList = new ArrayList<Object>();
 
-        excList.add(new ExerciseElement("Running","Correr es un excelente ejercicio de resistencia con el que tonificas tu cuerpo y quemarás grasa. 20/30 minutos al dia",30,1,R.drawable.routine1_underweight));
-        excList.add(new ExerciseElement("Salto con cuerda","Durante un minuto con descanso de 30 segundos. Repetir 5 veces",10,5,R.drawable.routine2_underweight));
-        excList.add(new ExerciseElement("Sentadillas con salto","Durante 30 segundos con descanso de 30 segundos. Repetir 10 veces\n",15,10,R.drawable.routine3_underweight));
-        excList.add(new ExerciseElement("Skipping","Elevar las rodillas hacia el pecho rápidamente durante 30 segundos con descanso de 30 segundos. Repetir 10 veces\n",15,10,R.drawable.routine4_underweight));
+        excList.add(new ExerciseElement("Running","Correr es un excelente ejercicio de resistencia con el que tonificas tu cuerpo y quemarás grasa. 20/30 minutos al dia",30,1,R.drawable.routine1_average));
+        excList.add(new ExerciseElement("Salto con cuerda","Durante un minuto con descanso de 30 segundos. Repetir 5 veces",10,5,R.drawable.routine2_average));
+        excList.add(new ExerciseElement("Sentadillas con salto","Durante 30 segundos con descanso de 30 segundos. Repetir 10 veces\n",15,10,R.drawable.routine3_average));
+        excList.add(new ExerciseElement("Skipping","Elevar las rodillas hacia el pecho rápidamente durante 30 segundos con descanso de 30 segundos. Repetir 10 veces\n",15,10,R.drawable.routine4_average));
 
         RecyclerViewAdapter adapter = new RecyclerViewAdapter(excList,true,this);
         exerciseView=findViewById(R.id.excView);
