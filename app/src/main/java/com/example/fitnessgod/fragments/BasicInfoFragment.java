@@ -320,9 +320,9 @@ public class BasicInfoFragment extends android.app.Fragment {
                 Intent i = new Intent(context, Menu.class);
                 Bundle bundle=new Bundle();
                 if(rbMale.isChecked()){
-                    bundle.putBoolean("hombreMujer",true);
+                    bundle.putString("gender","Hombre");
                 }else{
-                    bundle.putBoolean("hombreMujer",false);
+                    bundle.putString("gender","Mujer");
                 }
                 bundle.putString("fechaNacimiento",tvFechaInput.getText().toString());
                 bundle.putInt("altura",userHeight);

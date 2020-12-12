@@ -7,6 +7,7 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import android.content.Context;
+import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
@@ -56,8 +57,26 @@ public class Menu extends AppCompatActivity implements NavigationView.OnNavigati
             routineType3();
             foodMenu3();
         }
+    }
 
-
+    /***
+     * Connects to the sql database, extracts the user data, creates an instance of User and returns it
+     * @return Instance of User cerated with the data extracted from the database
+     */
+    private User connectDb(){
+        db = new MyOpenHelper(this);
+        SQLiteDatabase sqldb = db.getReadableDatabase();
+        Cursor c = sqldb.rawQuery("SELECT * FROM users2", null);
+        if(c.moveToFirst()){
+            do{
+                User user= new User(c.getInt(0), c.getString(1), c.getString(2), c.getInt(3), c.getInt(4),
+                        c.getInt(5), c.getString(6), c.getInt(7));
+                return user;
+            }while(c.moveToNext());
+        }else{
+            Toast.makeText(this, "No existen registros en la base de datos", Toast.LENGTH_SHORT).show();
+            return null;
+        }
     }
 
     /***
@@ -71,33 +90,20 @@ public class Menu extends AppCompatActivity implements NavigationView.OnNavigati
             super.onBackPressed();
         }
     }
-
-    /***
-     * Connects to the sql database, extracts the user data, creates an instance of User and returns it
-     * @return Instance of User cerated with the data extracted from the database
-     */
-    private User connectDb(){
-        db = new MyOpenHelper(this);
-        SQLiteDatabase sqldb = db.getReadableDatabase();
-        Cursor c = sqldb.rawQuery("SELECT * FROM users2", null);
-        if(c.moveToFirst()){
-            do{
-                 User user= new User(c.getInt(0), c.getString(1), c.getString(2), c.getInt(3), c.getInt(4),
-                        c.getInt(5), c.getString(6), c.getInt(7));
-                 return user;
-            }while(c.moveToNext());
-        }else{
-            Toast.makeText(this, "No existen registros en la base de datos", Toast.LENGTH_SHORT).show();
-            return null;
-        }
-    }
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem){
+        switch (menuItem.getItemId()){
+            case R.id.profile:
+                Intent i = new Intent(this,UserData.class);
+                startActivity(i);
+                break;
+        }
         return true;
     }
 
+
     /***
-     * Load the navigationDrawer for the side menu
+     * Load the navigationDrawer for the side menu and top toolbar
      */
     public void navigationDrawer(){
         dl = findViewById(R.id.drawer_layout);

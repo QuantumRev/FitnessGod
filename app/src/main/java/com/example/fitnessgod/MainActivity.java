@@ -11,6 +11,7 @@ import android.widget.Button;
 
 public class MainActivity extends AppCompatActivity {
     private Button thanos;
+    private Button userBd;
     private MyOpenHelper bd;
     private SQLiteDatabase sql;
     @Override
@@ -18,6 +19,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         thanos = findViewById(R.id.thanosBtn);
+        userBd = findViewById(R.id.btnBd);
         Button boton = (Button) findViewById(R.id.bPlay);
 
         bd = new MyOpenHelper(this);
@@ -43,6 +45,15 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onClick(View v) {
                         sql.execSQL("DELETE FROM users2");
+                    }
+                }
+        );
+        userBd.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        Intent i = new Intent(v.getContext(),UserInfoResult.class);
+                        startActivity(i);
                     }
                 }
         );

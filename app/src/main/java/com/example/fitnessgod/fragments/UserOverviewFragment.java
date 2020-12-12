@@ -55,19 +55,13 @@ public class UserOverviewFragment extends android.app.Fragment {
         accept = view.findViewById(R.id.btnAceptar2);
         db = new MyOpenHelper(context);
 
-        Bundle b=this.getArguments();
-        boolean sexo = b.getBoolean("hombreMujer");
-        if(sexo){
-            tvSexoOutput.setText("Hombre");
-        }else{
-            tvSexoOutput.setText("Mujer");
-        }
+        final Bundle b=this.getArguments();
         final int altura = b.getInt("altura");
         final int peso = b.getInt("peso");
+        tvSexoOutput.setText(b.getString("gender"));
         tvPesoOutput.setText(peso+" Kg");
         tvAlturaOutput.setText(altura+" cm");
-
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("d/MM/yyyy");
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         final LocalDate birthDate = LocalDate.parse(b.getString("fechaNacimiento"),dtf);
         final LocalDate currentDate = LocalDate.now();
         tvEdadOutput.setText(String.valueOf(calculateAge(birthDate,currentDate))+" años");
@@ -87,8 +81,9 @@ public class UserOverviewFragment extends android.app.Fragment {
             public void onClick(View v) {
                 SQLiteDatabase bh = db.getWritableDatabase();
                 ContentValues con = new ContentValues();
-                con.put("gender", tvSexoOutput.getText().toString());
-                con.put("birthDate", birthDate.toString());
+                bh.execSQL("DELETE FROM users2");
+                con.put("gender", b.getString("gender"));
+                con.put("birthDate", b.getString("fechaNacimiento"));
                 con.put("height", altura);
                 con.put("initWeight", peso);
                 con.put("finalWeight", peso);
