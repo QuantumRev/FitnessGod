@@ -6,7 +6,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -39,6 +41,7 @@ public class Menu extends AppCompatActivity implements NavigationView.OnNavigati
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_menu);
         User user = connectDb();
+        context=this;
         /***
          * Side menu
          */
@@ -87,14 +90,32 @@ public class Menu extends AppCompatActivity implements NavigationView.OnNavigati
         if(dl.isDrawerOpen(GravityCompat.START)){
             dl.closeDrawer(GravityCompat.START);
         }else{
-            super.onBackPressed();
+            new AlertDialog.Builder(context)
+                    .setTitle("Volver")
+                    .setMessage("¿Quieres volver a la pantalla inicial?")
+                    // Specifying a listener allows you to take an action before dismissing the dialog.
+                    // The dialog is automatically dismissed when a dialog button is clicked.
+                    .setPositiveButton(android.R.string.yes, new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int which) {
+                            Intent i = new Intent(context,MainActivity.class);
+                            startActivity(i);
+                        }
+                    })
+                    // A null listener allows the button to dismiss the dialog and take no further action.
+                    .setNegativeButton(android.R.string.no, null)
+                    .show();
         }
     }
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem){
+        Intent i;
         switch (menuItem.getItemId()){
             case R.id.profile:
-                Intent i = new Intent(this,UserData.class);
+                i = new Intent(this,UserData.class);
+                startActivity(i);
+                break;
+            case R.id.settings:
+                i = new Intent(this,SettingsActivity.class);
                 startActivity(i);
                 break;
         }

@@ -9,6 +9,9 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
+/***
+ * The app's starting Activity, displays the logo and a start button
+ */
 public class MainActivity extends AppCompatActivity {
     private Button thanos;
     private Button userBd;
@@ -25,6 +28,10 @@ public class MainActivity extends AppCompatActivity {
         bd = new MyOpenHelper(this);
         sql = bd.getWritableDatabase();
 
+        /***
+         * Start button OnClickListener, checks if an user already exist, if there's no user loaded in the database then prompts the user to introduce his/her information
+         * Else, it takes the user to the main menu
+         */
         boton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

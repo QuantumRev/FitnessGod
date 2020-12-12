@@ -25,7 +25,10 @@ import com.example.fitnessgod.R;
 import com.example.fitnessgod.Menu;
 
 import java.util.Calendar;
-//Fragment lodged in the userData Activity, receives the user's basic info
+
+/***
+ * Fragment lodged in the userData Activity, receives the user's basic info
+ */
 public class BasicInfoFragment extends android.app.Fragment {
     private TextView tvFechaInput;
     private TextView tvAlturaInput;
@@ -42,7 +45,11 @@ public class BasicInfoFragment extends android.app.Fragment {
         super.onCreate(savedInstanceState);
 
     }
-    //Used to get the Context of userData Activity from within the fragment, it has to be done onAttach otherwise it might return nullPointerException
+
+    /***
+     * Used to get the Context of userData Activity from within the fragment, it has to be done onAttach otherwise it might return nullPointerException
+     * @param activity
+     */
     @Override
     public void onAttach(Activity activity) {
         super.onAttach(activity);
@@ -55,7 +62,9 @@ public class BasicInfoFragment extends android.app.Fragment {
         rbMale = view.findViewById(R.id.rbMale);
         rbFemale = view.findViewById(R.id.rbFemale);
 
-        //OnClickListener used to obtain user birth date
+        /***
+         * OnClickListener used to obtain user birth date
+         */
         TextView fecNac = view.findViewById(R.id.tvFechaNacimiento);
         tvFechaInput = view.findViewById(R.id.tvFechaNacimientoInput);
         tvFechaInput.setOnClickListener(new View.OnClickListener()
@@ -103,7 +112,9 @@ public class BasicInfoFragment extends android.app.Fragment {
                 tvFechaInput.setText(fd + "/" + fm + "/" + year);
             }
         };
-        //Checks if all the fields are filled, if the are, enable the "Next" button
+        /***
+         * Checks if all the fields are filled, if the are, enable the "Next" button
+         */
         tvFechaInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -124,7 +135,9 @@ public class BasicInfoFragment extends android.app.Fragment {
                 // TODO Auto-generated method stub
             }
         });
-        //OnClickListener used to obtain user height
+        /***
+         * OnClickListener used to obtain user height
+         */
         TextView altura = view.findViewById(R.id.tvAltura);
         tvAlturaInput = view.findViewById(R.id.tvAlturaInput);
         tvAlturaInput.setOnClickListener(new View.OnClickListener() {
@@ -197,7 +210,9 @@ public class BasicInfoFragment extends android.app.Fragment {
                 d.show();
             }
         });
-        //Checks if all the fields are filled, if the are, enable the "Next" button
+        /***
+         * Checks if all the fields are filled, if the are, enable the "Next" button
+         */
         tvAlturaInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -219,7 +234,9 @@ public class BasicInfoFragment extends android.app.Fragment {
             }
         });
 
-        //OnClickListener used to obtain user weigth
+        /***
+         * OnClickListener used to obtain user weigth
+         */
         TextView peso = view.findViewById(R.id.tvPeso);
         tvPesoInput = view.findViewById(R.id.tvPesoInput);
         tvPesoInput.setOnClickListener(new View.OnClickListener() {
@@ -255,7 +272,6 @@ public class BasicInfoFragment extends android.app.Fragment {
                 d.show();
             }
         });
-
         peso.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -289,7 +305,9 @@ public class BasicInfoFragment extends android.app.Fragment {
                 d.show();
             }
         });
-        //Checks if all the fields are filled, if the are, enable the "Next" button
+        /***
+         * Checks if all the fields are filled, if the are, enable the "Next" button
+         */
         tvPesoInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -312,12 +330,12 @@ public class BasicInfoFragment extends android.app.Fragment {
         });
 
 
-
-        //OnClickListener used on the "Next" button, saves the user date on a bundle then starts the next activity
+        /***
+         *  OnClickListener used on the "Next" button, saves the user date on a bundle then starts the UserOverviewFragment
+         */
         buttonNext.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent i = new Intent(context, Menu.class);
                 Bundle bundle=new Bundle();
                 if(rbMale.isChecked()){
                     bundle.putString("gender","Hombre");
@@ -327,7 +345,6 @@ public class BasicInfoFragment extends android.app.Fragment {
                 bundle.putString("fechaNacimiento",tvFechaInput.getText().toString());
                 bundle.putInt("altura",userHeight);
                 bundle.putInt("peso",userWeight);
-                i.putExtras(bundle);
 
                 UserOverviewFragment frag2=new UserOverviewFragment();
                 frag2.setArguments(bundle);
@@ -335,12 +352,8 @@ public class BasicInfoFragment extends android.app.Fragment {
                 android.app.FragmentTransaction transaction=fm.beginTransaction();
                 transaction.replace(R.id.frameUserInfo,frag2,"miFragmentoTag");
                 transaction.commit();
-
-                //startActivity(i);
             }
         });
-
-
 
         return view;
     }

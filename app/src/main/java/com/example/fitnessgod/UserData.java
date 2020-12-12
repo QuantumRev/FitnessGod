@@ -26,6 +26,10 @@ public class UserData extends AppCompatActivity {
         bd = new MyOpenHelper(this);
         sql = bd.getWritableDatabase();
 
+
+        /***
+         *Check if there's an existing user, if there is, then show the user info, if there isn't switch to BasicInfoFragment
+         */
         FragmentManager fm = getFragmentManager();
         FragmentTransaction transaction=fm.beginTransaction();
         Cursor c = sql.rawQuery("SELECT * FROM users2", null);
