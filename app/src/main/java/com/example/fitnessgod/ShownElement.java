@@ -48,7 +48,8 @@ public class ShownElement extends Activity {
             tvReps.setText("Repeticiones: "+b.getInt("reps"));
             tvDescIng.setText(b.getString("description"));
         }else{
-
+            tvCalTime.setText("Calorias: "+b.getInt("calories"));
+            tvDescIng.setText("Ingredientes: \n"+b.getString("ingredients"));
         }
 
     }

@@ -53,4 +53,12 @@ public class FoodElement extends Object {
     public void setImage(int image) {
         this.image = image;
     }
+
+    public String ingredientsToString(){
+        String list="";
+        for(int i=0; i<ingredients.size();i++){
+            list+=" - "+ingredients.get(i)+"\n";
+        }
+        return list;
+    }
 }

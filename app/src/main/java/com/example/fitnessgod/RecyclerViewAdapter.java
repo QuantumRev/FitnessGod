@@ -123,7 +123,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
             Intent i = new Intent(context,ShownElement.class);
             Bundle bundle = new Bundle();
             bundle.putString("name",((FoodElement) elements.get(clickedPosition)).getName());
-            bundle.putStringArrayList("ingredients",((FoodElement) elements.get(clickedPosition)).getIngredients());
+            bundle.putString("ingredients",((FoodElement) elements.get(clickedPosition)).ingredientsToString());
             bundle.putInt("calories",((FoodElement) elements.get(clickedPosition)).getCalories());
             bundle.putInt("image",((FoodElement) elements.get(clickedPosition)).getImage());
             bundle.putBoolean("type",false);//Type of element, true for ExerciseElement, false for Food Element
