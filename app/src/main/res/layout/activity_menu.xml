@@ -7,7 +7,7 @@
     android:id="@+id/drawer_layout"
     tools:context=".UserData"
     android:fitsSystemWindows="true"
-    tools:openDrawer="start">
+>
 
     <com.google.android.material.navigation.NavigationView
         android:layout_width="wrap_content"
@@ -30,8 +30,10 @@
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -39,21 +41,59 @@
                 android:layout_margin="10dp"
                 android:orientation="vertical">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="140dp"
+                    android:background="@drawable/gradient_color_bg"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvTusComidas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="20dp"
+                        android:gravity="center_horizontal"
+                        android:text="Tus Comidas"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/black"
+                        android:textSize="35dp" />
+                </LinearLayout>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/excView"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginHorizontal="40dp"
-                    android:layout_marginTop="190dp">
+                    android:layout_marginTop="-70dp">
 
                 </androidx.recyclerview.widget.RecyclerView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="140dp"
+                    android:background="@drawable/gradient_color_bg"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvTusRutinas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="20dp"
+                        android:gravity="center_horizontal"
+                        android:text="Tus Rutinas"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/black"
+                        android:textSize="35dp" />
+                </LinearLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/excView2"
                     android:layout_width="match_parent"
                     android:layout_height="280dp"
                     android:layout_marginHorizontal="40dp"
-                    android:layout_marginTop="120dp"
+                    android:layout_marginTop="-70dp"
                     android:layout_marginBottom="200dp" />
             </LinearLayout>
 
@@ -63,7 +103,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/holo_blue_dark"
+            android:background="@drawable/gradient_color_bg"
             android:minHeight="?attr/actionBarSize"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
