@@ -13,9 +13,10 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import com.example.fitnessgod.CircleProgressBar;
+import com.example.fitnessgod.MyOpenHelper;
 import com.example.fitnessgod.R;
 import com.example.fitnessgod.UserInfoResult;
-import com.example.fitnessgod.MyOpenHelper;
+import com.example.fitnessgod.Menu;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -95,7 +96,7 @@ public class UserOverviewFragment extends android.app.Fragment {
                 con.put("indice", indice);
                 long insertado = bh.insert("users2", null, con);
 
-                Intent intent = new Intent (v.getContext(), UserInfoResult.class);
+                Intent intent = new Intent (v.getContext(), Menu.class);
                 startActivityForResult(intent, 0);
             }
         });
