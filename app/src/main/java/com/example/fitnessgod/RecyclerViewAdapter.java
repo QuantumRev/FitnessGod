@@ -3,6 +3,7 @@ package com.example.fitnessgod;
 
 import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -63,6 +64,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
             ExerciseElement element = (ExerciseElement) elements.get(position);
             ((ExerViewHold) holder).excName.setText(element.getName());
             ((ExerViewHold) holder).excImg.setImageResource(element.getImage());
+
         } else {
             FoodElement element = (FoodElement) elements.get(position);
             ((FoodViewHold) holder).foodName.setText(element.getName());
@@ -75,9 +77,6 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
         return elements.size();
     }
 
-    public interface ListItemClickListener {
-        void onphoneListClick(int clickedItemIndex);
-    }
 
     public class ExerViewHold extends RecyclerView.ViewHolder implements View.OnClickListener {
         TextView excName;
@@ -94,6 +93,14 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
         public void onClick(View v) {
             int clickedPosition = getAdapterPosition();
             Intent i = new Intent(context,ShownElement.class);
+            Bundle bundle = new Bundle();
+            bundle.putString("name",((ExerciseElement) elements.get(clickedPosition)).getName());
+            bundle.putString("description",((ExerciseElement) elements.get(clickedPosition)).getDescription());
+            bundle.putInt("duration",((ExerciseElement) elements.get(clickedPosition)).getDuration());
+            bundle.putInt("reps",((ExerciseElement) elements.get(clickedPosition)).getReps());
+            bundle.putInt("image",((ExerciseElement) elements.get(clickedPosition)).getImage());
+            bundle.putBoolean("type",true);//Type of element, true for ExerciseElement, false for Food Element
+            i.putExtras(bundle);
             context.startActivity(i);
             Log.v(TAG, "Clicked");
         }
@@ -113,10 +120,18 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
         @Override
         public void onClick(View v) {
             int clickedPosition = getAdapterPosition();
-            //mOnClickListener.onphoneListClick(clickedPosition);
-
+            Intent i = new Intent(context,ShownElement.class);
+            Bundle bundle = new Bundle();
+            bundle.putString("name",((FoodElement) elements.get(clickedPosition)).getName());
+            bundle.putStringArrayList("ingredients",((FoodElement) elements.get(clickedPosition)).getIngredients());
+            bundle.putInt("calories",((FoodElement) elements.get(clickedPosition)).getCalories());
+            bundle.putInt("image",((FoodElement) elements.get(clickedPosition)).getImage());
+            bundle.putBoolean("type",false);//Type of element, true for ExerciseElement, false for Food Element
+            i.putExtras(bundle);
+            context.startActivity(i);
             Log.v(TAG, "Clicked");
         }
+
     }
 
 }
