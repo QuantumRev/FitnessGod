@@ -54,10 +54,10 @@
                         android:layout_height="wrap_content"
                         android:layout_margin="20dp"
                         android:gravity="center_horizontal"
-                        android:text="Tus Comidas"
-                        android:textStyle="bold"
+                        android:text="Tus Rutinas"
                         android:textColor="@android:color/black"
-                        android:textSize="35dp" />
+                        android:textSize="35dp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -82,10 +82,10 @@
                         android:layout_height="wrap_content"
                         android:layout_margin="20dp"
                         android:gravity="center_horizontal"
-                        android:text="Tus Rutinas"
-                        android:textStyle="bold"
+                        android:text="Tus Comidas"
                         android:textColor="@android:color/black"
-                        android:textSize="35dp" />
+                        android:textSize="35dp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
